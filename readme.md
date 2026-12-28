@@ -129,46 +129,48 @@ Les deux pièces critiques personnalisées pour la version ArnoStyle ont été *
 | **Mid plate** | 2,5 mm | x1 | 4 fraisages M3 + 4 fraisages M2 |
 | **Cam plates 25°** | 3,0 mm | x2 | — |
 
-![Plan 2D des pièces ArnoStyle](images/jeno_5_1.6.0_arnostyle_(1).jpg)
+![Plan 2D des pièces ArnoStyle](images/plan_2d_arnostyle.jpg)
 
 ---
 
 ## Structure du dépôt
 
+Calquée sur la structure officielle de [WE-are-FPV/JeNo-5.1](https://github.com/WE-are-FPV/JeNo-5.1) pour séparer clairement les fichiers prêts à découper/imprimer de l'historique :
+
 ```text
 .
-├── 01-frame/   # Fichiers de la frame carbone (DXF v1–v4, STEP, STL, SVG, PDF)
-├── 02-tpu/     # Pièces imprimables en TPU (STL + sources STEP / Blender)
-├── images/     # Rendus studio, comparatifs 2D/3D et guide d'usinage
-├── LICENSE     # Licence CC BY 4.0 (héritée de WE-are-FPV/JeNo-5.1)
-└── readme.md   # Documentation du projet
+├── 01-frame/          # Version actuelle de la frame carbone (DXF v4 + assemblage STL)
+├── 02-tpu/            # TPU compatibles prêts à imprimer (STL + sources STEP)
+├── 03-frame-history/  # Anciennes itérations de la frame ArnoStyle (v1–v3)
+├── 04-tpu-history/    # Anciennes itérations des TPU ArnoStyle (bumper v3, ailerons Blender)
+├── images/            # Rendus studio, comparatifs 2D/3D et guide d'usinage
+├── LICENSE            # Licence CC BY 4.0 (héritée de WE-are-FPV/JeNo-5.1)
+└── readme.md          # Documentation du projet
 ```
 
 <details>
-<summary><strong>Inventaire détaillé des fichiers (01-frame & 02-tpu)</strong></summary>
+<summary><strong>Inventaire détaillé des fichiers</strong></summary>
 
-### `01-frame/`
-- `jeno_5_1.6.0_arnostyle_v4.dxf` — **dernière version recommandée pour la découpe CNC**
-- `jeno_5_1.6.0_arnostyle.dxf`, `_v2.dxf`, `_v3.dxf` — itérations précédentes
-- `jeno_5_1.6.0_arnostyle_(1).svg` — export vectoriel SVG
-- `jeno_5_1.6.0_arnostyle.stl` — assemblage 3D visuel ArnoStyle
-- `jeno_5_1.6.0_all_versions.dxf` / `.pdf` & `jeno_5_1.6.0.step` — fichiers officiels JeNo 5.1 v1.6.0 (référence)
-- `jeno_platystyle.step` — référence CAO PlatyStyle
+### `01-frame/` *(version actuelle)*
+- `jeno_5_1.6.0_arnostyle_v4.dxf` — **plan CNC recommandé pour la découpe carbone**
+- `jeno_5_1.6.0_arnostyle.stl` — assemblage 3D de référence
 
-### `02-tpu/`
-- **Nouvelles pièces ArnoStyle recommandées (FreeCAD B-Rep, STEP + STL) :**
-  - `jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl` / `.step` — **Front Bumper 25° V4 (recommandé)**
-  - `jeno5_arnostyle_fin_v3.stl` / `.step` — **Aileron renforcé V3 (recommandé)**
-- **Pièces TPU officielles WE are FPV (compatibles ArnoStyle) :**
+### `02-tpu/` *(prêts à imprimer)*
+- **Pièces sur mesure ArnoStyle (FreeCAD B-Rep, STEP + STL) :**
+  - `jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl` / `.step` — **Front Bumper 25° V4**
+  - `jeno5_arnostyle_fin_v3.stl` / `.step` — **Aileron renforcé V3**
+- **Pièces TPU officielles WE are FPV compatibles ArnoStyle :**
   - `jeno5_1.5+_bumper_back.stl` — bumper arrière
   - `jeno5_1.6_antennas_doublelinear.stl` — support double antenne linéaire (Walksnail / O4)
   - `jeno5_1.x_arm_classic.stl` — protections de bras Classic
   - `jeno5_1.x_capacitorspike_mount_horizontal.stl` — support condensateur horizontal
-  - `jeno5_1.6_bumper_front_25deg.stl` — bumper avant JeNo 1.6 officiel (référence)
-- **Archives & bases de travail :**
-  - `jeno5_1.6_bumper_front_25deg_arnostyle_v3.stl` — ancienne version du bumper avant
-  - `jeno5_custom-fin-tpu.step` / `.stl` — aileron d'origine par Saturn FPV (base du remix)
-  - `ailerons_edit_arnostyle.stl`, `ailerons_edit_arnostyle2.stl`, `.blend` — anciennes itérations Blender de l'aileron
+
+### `03-frame-history/`
+- `jeno_5_1.6.0_arnostyle_v1.dxf` / `.svg`, `_v2.dxf`, `_v3.dxf` — itérations précédentes de la frame
+
+### `04-tpu-history/`
+- `jeno5_1.6_bumper_front_25deg_arnostyle_v3.stl` — ancienne version du front bumper
+- `ailerons_edit_arnostyle.stl` / `.blend`, `ailerons_edit_arnostyle1.blend`, `ailerons_edit_arnostyle2.stl` — anciennes versions Blender de l'aileron
 
 </details>
 
@@ -178,9 +180,9 @@ Les deux pièces critiques personnalisées pour la version ArnoStyle ont été *
 
 Un grand merci aux créateurs de la communauté FPV open-source dont le travail a rendu cette personnalisation possible :
 
-- **Équipe [WE are FPV](https://www.wearefpv.fr/)** (**nochamo**, **Jerome / Jéjé FPV**, **MotardGeek**) — conception du châssis open-source **[JeNo 5.1](https://github.com/WE-are-FPV/JeNo-5.1)** ([page Printables](https://www.printables.com/model/339099-jeno-51-drone-frame)) et des TPU officiels (`bumper_back`, `antennas_doublelinear`, `bumper_front_25deg`, `arm_classic`, `capacitorspike_mount_horizontal`).
+- **Équipe [WE are FPV](https://www.wearefpv.fr/)** (**nochamo**, **Jerome / Jéjé FPV**, **MotardGeek**) — conception du châssis open-source **[JeNo 5.1](https://github.com/WE-are-FPV/JeNo-5.1)** ([page Printables](https://www.printables.com/model/339099-jeno-51-drone-frame)) et des TPU officiels (`bumper_back`, `antennas_doublelinear`, `arm_classic`, `capacitorspike_mount_horizontal`).
 - **Alex / [Heim FPV](https://www.youtube.com/@heim_fpv589)** (équipe `#bandolovers`) — co-conception du **kit TPU Bando** officiel du JeNo 5.1 (bumpers avant/arrière et protections de bras).
-- **[Platy FPV](https://www.youtube.com/channel/UCqOLDBE34WiqytAgCRManAg)** — créateur du remix **[JeNo 5.1" - PlatyStyle Edition](https://www.printables.com/model/744619-jeno-51-platystyle-edition)** (`jeno_platystyle.step`), source d'inspiration majeure pour l'architecture compacte et rabaissée.
-- **Saturn FPV** — créateur de l'aileron TPU d'origine (**JeNo 5.1 Fin / Aileron** sur Printables, `jeno5_custom-fin-tpu.step` / `.stl`) ayant servi de base géométrique à la version ArnoStyle renforcée.
+- **[Platy FPV](https://www.youtube.com/channel/UCqOLDBE34WiqytAgCRManAg)** — créateur du remix **[JeNo 5.1" - PlatyStyle Edition](https://www.printables.com/model/744619-jeno-51-platystyle-edition)**, source d'inspiration majeure pour l'architecture compacte et rabaissée.
+- **Saturn FPV** — créateur de l'aileron TPU d'origine (**JeNo 5.1 Fin / Aileron** sur Printables) ayant servi de base géométrique à la version ArnoStyle renforcée.
 
 Ce projet reste sous licence **CC BY 4.0**, dans le respect de la licence d'origine du dépôt [WE-are-FPV/JeNo-5.1](https://github.com/WE-are-FPV/JeNo-5.1).
