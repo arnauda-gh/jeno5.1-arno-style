@@ -95,6 +95,11 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 └── readme.md
 ```
 
+## Usage de l'IA
+
+- **Conception manuelle :** design et itérations de la frame carbone (`dxf v1` à `v4`), cotes d'intégration du Walksnail Avatar HD V2 Pro, guide d'usinage (`arno_tutorial.png`), premiers prototypes TPU et retours terrain.
+- **Assisté par IA :** rangement du dépôt, génération des scripts CAO FreeCAD pour les TPU actuels (front bumper V4, aileron V3, bumpers de bras V2, support antennes TrueRC) avec vérification des collisions, rendus 3D Blender / tracés 2D et rédaction de la documentation. Les TPU générés en CAO n'ont pas encore tous été testés en vol — vérifier le serrage et les jeux au montage.
+
 ## Crédits
 
 - **[WE are FPV](https://www.wearefpv.fr/)** (`nochamo`, `Jerome / Jéjé FPV`, `MotardGeek`) — frame originale [JeNo 5.1](https://github.com/WE-are-FPV/JeNo-5.1) ([Printables](https://www.printables.com/model/339099-jeno-51-drone-frame)) et TPU officiels (`bumper_back`, `capacitorspike_mount_horizontal`).
