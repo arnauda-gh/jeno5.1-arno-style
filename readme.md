@@ -73,8 +73,8 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 
 ## Usage de l'IA
 
-- **Conception manuelle :** design et itérations de la frame carbone (`dxf v1` à `v4`), cotes d'intégration du Walksnail Avatar HD V2 Pro, guide d'usinage (`arno_tutorial.png`), premiers prototypes TPU et retours terrain.
-- **Assisté par IA :** rangement du dépôt, génération des scripts CAO FreeCAD pour les TPU actuels (front bumper V4, aileron V3, bumpers de bras V2, support antennes TrueRC) avec vérification des collisions, rendus 3D Blender / tracés 2D et rédaction de la documentation. Les TPU générés en CAO n'ont pas encore tous été testés en vol — vérifier le serrage et les jeux au montage.
+- **Conception manuelle :** design de la frame carbone (`dxf v1` à `v4`), intégration du Walksnail Avatar HD V2 Pro, guide d'usinage et premiers prototypes TPU.
+- **Assisté par IA :** organisation du dépôt, conception/modification des TPU actuels (front bumper V4, aileron V3, bumpers de bras V2, support antennes TrueRC), visuels et documentation. Les nouveaux TPU n'ont pas encore tous été testés en vol.
 
 ## Crédits
 
