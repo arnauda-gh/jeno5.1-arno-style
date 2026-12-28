@@ -76,8 +76,8 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 
 ### Support double antenne TrueRC
 
-- Fichiers : `02-tpu/jeno5_arnostyle_antennas_truerc.stl` / `.step` (~8,0 g en TPU 95A)
-- Adapté aux **entretoises arrière 25 mm** de l'ArnoStyle (`X = ±11,5 mm`) sans gêner le Walksnail Avatar HD V2 Pro à l'arrière.
+- Fichiers : `02-tpu/jeno5_arnostyle_antennas_truerc.stl` / `.step` (~7,6 g en TPU 95A)
+- Adapté aux **entretoises arrière 25 mm** de l'ArnoStyle (`X = ±11,5 mm`), entretoises laissées séparées en bas pour le passage des câbles / bumper arrière sans gêner le Walksnail Avatar HD V2 Pro.
 - Deux tubes inclinés en V (`Ø4,2 mm` interne) compatibles sticks **TrueRC Matchstick / Singularity** (`Ø3,5–4,0 mm`) avec fentes latérales `1,9 mm` pour passer le coax sans débrancher les U.FL.
 
 ![Support antennes TrueRC](images/antennas_truerc.png)
