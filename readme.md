@@ -55,7 +55,7 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 
 - **Front bumper 25° V4** (`jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl` / `.step`, ~10,4 g) — symétrique d'après le `dxf v5`, aligné sur les 2 entretoises avant, parallèle aux cam plates 25°, prévu pour bottom 2,5 mm. Support **Crossfire Immortal-T** intégré sous le nez (tunnel Ø3,5 mm, logement central Ø5,6 mm, fente de clipsage sans débrancher l'U.FL, canal coax et 2 passages rilsans encastrés).
 - **Aileron V3** (`jeno5_arnostyle_fin_v3.stl` / `.step`, ~8,9 g) — reconstruit proprement en CAO (étanche), léger et ajouré pour garder la souplesse d'amorti, avec l'arc intérieur renforcé (`4,2 mm`) et des congés dans les angles.
-- **Support double antenne TrueRC** (`jeno5_arnostyle_antennas_truerc.stl` / `.step`, ~7,6 g) — prévu pour les **entretoises arrière 25 mm** (`X = ±11,5 mm`), fourreaux séparés en bas pour le passage des câbles / bumper arrière, tubes en V `Ø4,2 mm` compatibles sticks **TrueRC Matchstick / Singularity** avec fentes latérales `1,9 mm`.
+- **Support double antenne TrueRC** (`jeno5_arnostyle_antennas_truerc.stl` / `.step`, ~5,9 g) — clips fins en C (`1,5 mm` de paroi, ouverts côté VTX pour zéro surépaisseur devant les entretoises) sur les **entretoises arrière 25 mm** (`X = ±11,5 mm`), séparés en bas pour le passage des câbles / bumper arrière, tubes en V `Ø4,2 mm` compatibles sticks **TrueRC Matchstick / Singularity** avec fentes latérales `1,9 mm`.
 - **Bumpers de bras V2** (`jeno5_1.x_arm_arnostyle_v2.stl` / `.step`, ~4,4 g / bras) — semelle pleine `2,0 mm` prise sous les 4 vis moteur M3 (lamages `Ø6,2 mm`, `1,2 mm` sous têtes — vis M3×9 ou M3×10), chaussette complète `2,0 mm` et garde-cloche profil bas (`Ø32,2 mm` interne, compatible moteurs **2406**, 2207 et 2306).
 
 ## Structure du dépôt
@@ -67,8 +67,20 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 ├── 03-frame-history/  # Anciennes versions de la frame (v1–v4)
 ├── 04-tpu-history/    # Anciennes versions des TPU (bumper v3, ailerons Blender)
 ├── images/            # Visuels et guide d'usinage
+├── scripts/           # Scripts de génération (DXF, FreeCAD, vérif, rendus)
+├── Makefile           # Regénération complète du projet
 ├── LICENSE            # CC BY 4.0
 └── readme.md
+```
+
+### Regénération (`Makefile`)
+
+Prérequis : Python 3, FreeCAD (natif ou Flatpak) et Blender.
+
+```bash
+make deps   # installe les dépendances Python dans .venv/
+make        # regénère les TPU, vérifie les collisions et regénère les images 2D/3D
+make help   # liste toutes les cibles (dxf, tpu, verify, images-2d, images-3d, clean)
 ```
 
 ## Usage de l'IA

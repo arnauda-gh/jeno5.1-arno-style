@@ -1,0 +1,10 @@
+ezdxf
+manifold3d
+matplotlib
+networkx
+numpy
+pillow
+rtree
+scipy
+shapely
+trimesh
