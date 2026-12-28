@@ -31,6 +31,7 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 - **Entretoises :** 6 × 25 mm (corps) + 2 × 20 mm (cage caméra)
 - **VTX :** Walksnail Avatar HD V2 Pro Dual Antenna (à l'arrière, montage 20×20 ou 25,5×25,5)
 - **Caméra :** Walksnail Avatar HD Pro (tilt 25°)
+- **Antenne RX/TX :** TBS Crossfire Immortal-T intégrée sous le front bumper V4
 - **TPU :** `jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl`, `jeno5_arnostyle_fin_v3.stl`, `jeno5_1.5+_bumper_back.stl`, `jeno5_1.6_antennas_doublelinear.stl`
 
 ## Découpe & usinage (`01-frame/`)
@@ -46,14 +47,13 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 | Mid plate | 2,5 mm | ×1 | 4 fraisages M3 + 4 fraisages M2 |
 | Cam plates 25° | 3,0 mm | ×2 | — |
 
-![Plan 2D ArnoStyle](images/plan_2d_arnostyle.jpg)
-
 ## TPU (`02-tpu/`)
 
 ### Front bumper 25° V4
 
-- Fichiers : `02-tpu/jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl` / `.step` (~9,8 g en TPU 95A)
-- Refait de zéro d'après le `dxf v4` : symétrique, aligné sur les 2 entretoises avant, parallèle aux cam plates 25°, prévu pour la bottom en 2,5 mm avec slot d'amorti à l'avant.
+- Fichiers : `02-tpu/jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl` / `.step` (~10,4 g en TPU 95A)
+- Refait de zéro d'après le `dxf v4` : symétrique, aligné sur les 2 entretoises avant, parallèle aux cam plates 25°, prévu pour la bottom en 2,5 mm.
+- **Support Crossfire Immortal-T intégré** sous le nez : tunnel Ø3,5 mm avec logement central Ø5,6 mm, fente inférieure pour clipser l'antenne sans débrancher l'U.FL, canal de sortie coax vers l'arrière et 2 passages rilsans encastrés.
 
 ![Comparaison Front Bumper V3 vs V4](images/comparison_bumper_v3_vs_v4.png)
 
