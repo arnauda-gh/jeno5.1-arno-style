@@ -27,7 +27,7 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 
 ## Exemple de setup
 
-- **Frame :** `01-frame/jeno_5_1.6.0_arnostyle_v4.dxf`
+- **Frame :** `01-frame/jeno_5_1.6.0_arnostyle_v5.dxf`
 - **Entretoises :** 6 × 25 mm (corps) + 2 × 20 mm (cage caméra)
 - **VTX :** Walksnail Avatar HD V2 Pro Dual Antenna (à l'arrière, montage 20×20 ou 25,5×25,5)
 - **Caméra :** Walksnail Avatar HD Pro (tilt 25°)
@@ -53,7 +53,7 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 
 ![Kit TPU ArnoStyle](images/tpu_kit.png)
 
-- **Front bumper 25° V4** (`jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl` / `.step`, ~10,4 g) — symétrique d'après le `dxf v4`, aligné sur les 2 entretoises avant, parallèle aux cam plates 25°, prévu pour bottom 2,5 mm. Support **Crossfire Immortal-T** intégré sous le nez (tunnel Ø3,5 mm, logement central Ø5,6 mm, fente de clipsage sans débrancher l'U.FL, canal coax et 2 passages rilsans encastrés).
+- **Front bumper 25° V4** (`jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl` / `.step`, ~10,4 g) — symétrique d'après le `dxf v5`, aligné sur les 2 entretoises avant, parallèle aux cam plates 25°, prévu pour bottom 2,5 mm. Support **Crossfire Immortal-T** intégré sous le nez (tunnel Ø3,5 mm, logement central Ø5,6 mm, fente de clipsage sans débrancher l'U.FL, canal coax et 2 passages rilsans encastrés).
 - **Aileron V3** (`jeno5_arnostyle_fin_v3.stl` / `.step`, ~8,9 g) — reconstruit proprement en CAO (étanche), léger et ajouré pour garder la souplesse d'amorti, avec l'arc intérieur renforcé (`4,2 mm`) et des congés dans les angles.
 - **Support double antenne TrueRC** (`jeno5_arnostyle_antennas_truerc.stl` / `.step`, ~7,6 g) — prévu pour les **entretoises arrière 25 mm** (`X = ±11,5 mm`), fourreaux séparés en bas pour le passage des câbles / bumper arrière, tubes en V `Ø4,2 mm` compatibles sticks **TrueRC Matchstick / Singularity** avec fentes latérales `1,9 mm`.
 - **Bumpers de bras V2** (`jeno5_1.x_arm_arnostyle_v2.stl` / `.step`, ~4,4 g / bras) — semelle pleine `2,0 mm` prise sous les 4 vis moteur M3 (lamages `Ø6,2 mm`, `1,2 mm` sous têtes — vis M3×9 ou M3×10), chaussette complète `2,0 mm` et garde-cloche profil bas (`Ø32,2 mm` interne, compatible moteurs **2406**, 2207 et 2306).
@@ -62,9 +62,9 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 
 ```text
 .
-├── 01-frame/          # Frame actuelle (dxf v4 + stl)
+├── 01-frame/          # Frame actuelle (dxf v5 + stl)
 ├── 02-tpu/            # TPU compatibles prêts à imprimer (stl + step)
-├── 03-frame-history/  # Anciennes versions de la frame (v1–v3)
+├── 03-frame-history/  # Anciennes versions de la frame (v1–v4)
 ├── 04-tpu-history/    # Anciennes versions des TPU (bumper v3, ailerons Blender)
 ├── images/            # Visuels et guide d'usinage
 ├── LICENSE            # CC BY 4.0
@@ -73,7 +73,7 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 
 ## Usage de l'IA
 
-- **Conception manuelle :** design de la frame carbone (`dxf v1` à `v4`), intégration du Walksnail Avatar HD V2 Pro, guide d'usinage et premiers prototypes TPU.
+- **Conception manuelle :** design de la frame carbone (`dxf v1` à `v5`), intégration du Walksnail Avatar HD V2 Pro, guide d'usinage et premiers prototypes TPU.
 - **Assisté par IA :** organisation du dépôt, conception/modification des TPU actuels (front bumper V4, aileron V3, bumpers de bras V2, support antennes TrueRC), visuels et documentation. Les nouveaux TPU n'ont pas encore tous été testés en vol.
 
 ## Crédits
