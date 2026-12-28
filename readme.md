@@ -32,7 +32,7 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 - **VTX :** Walksnail Avatar HD V2 Pro Dual Antenna (à l'arrière, montage 20×20 ou 25,5×25,5)
 - **Caméra :** Walksnail Avatar HD Pro (tilt 25°)
 - **Antenne RX/TX :** TBS Crossfire Immortal-T intégrée sous le front bumper V4
-- **TPU :** `jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl`, `jeno5_arnostyle_fin_v3.stl`, `jeno5_1.5+_bumper_back.stl`, `jeno5_1.6_antennas_doublelinear.stl`
+- **TPU :** `jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl`, `jeno5_arnostyle_fin_v3.stl`, `jeno5_1.x_arm_arnostyle_v2.stl`, `jeno5_1.5+_bumper_back.stl`, `jeno5_1.6_antennas_doublelinear.stl`
 
 ## Découpe & usinage (`01-frame/`)
 
@@ -64,6 +64,14 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 
 ![Aileron V3](images/aileron_v3.png)
 
+### Bumpers de bras V2
+
+- Fichiers : `02-tpu/jeno5_1.x_arm_arnostyle_v2.stl` / `.step` (~6,4 g / bras en TPU 95A)
+- Semelle pleine de `2,4 mm` prise directement sous les 4 vis moteur M3 (lamages `Ø6,2 mm`, `1,45 mm` serrés sous les têtes — prévoir des vis M3×10 mm) pour que le dessous ne puisse plus se décoller.
+- Chaussette complète (`2,6 mm` sur les côtés + lèvre haute `1,2 mm`) et garde-cloche moteur renforcé avec goussets à 45° (dégagement `Ø30,2 mm`, compatible moteurs 2207 / 2306).
+
+![Bumpers de bras V2](images/arm_bumper_v2.png)
+
 ## Structure du dépôt
 
 ```text
@@ -79,7 +87,7 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 
 ## Crédits
 
-- **[WE are FPV](https://www.wearefpv.fr/)** (`nochamo`, `Jerome / Jéjé FPV`, `MotardGeek`) — frame originale [JeNo 5.1](https://github.com/WE-are-FPV/JeNo-5.1) ([Printables](https://www.printables.com/model/339099-jeno-51-drone-frame)) et TPU officiels (`bumper_back`, `antennas_doublelinear`, `arm_classic`, `capacitorspike_mount_horizontal`).
+- **[WE are FPV](https://www.wearefpv.fr/)** (`nochamo`, `Jerome / Jéjé FPV`, `MotardGeek`) — frame originale [JeNo 5.1](https://github.com/WE-are-FPV/JeNo-5.1) ([Printables](https://www.printables.com/model/339099-jeno-51-drone-frame)) et TPU officiels (`bumper_back`, `antennas_doublelinear`, `capacitorspike_mount_horizontal`).
 - **[Heim FPV](https://www.youtube.com/@heim_fpv589)** (`#bandolovers`) — co-conception du kit TPU Bando officiel.
 - **[Platy FPV](https://www.youtube.com/channel/UCqOLDBE34WiqytAgCRManAg)** — [JeNo 5.1 PlatyStyle Edition](https://www.printables.com/model/744619-jeno-51-platystyle-edition), inspiration pour le format compact.
 - **Saturn FPV** — *JeNo 5.1 Fin / Aileron* sur Printables, base de l'aileron.
