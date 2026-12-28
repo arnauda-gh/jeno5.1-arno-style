@@ -55,14 +55,14 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 - Refait de zéro d'après le `dxf v4` : symétrique, aligné sur les 2 entretoises avant, parallèle aux cam plates 25°, prévu pour la bottom en 2,5 mm.
 - **Support Crossfire Immortal-T intégré** sous le nez : tunnel Ø3,5 mm avec logement central Ø5,6 mm, fente inférieure pour clipser l'antenne sans débrancher l'U.FL, canal de sortie coax vers l'arrière et 2 passages rilsans encastrés.
 
-![Comparaison Front Bumper V3 vs V4](images/comparison_bumper_v3_vs_v4.png)
+![Front Bumper V4](images/bumper_front_v4.png)
 
 ### Aileron V3
 
 - Fichiers : `02-tpu/jeno5_arnostyle_fin_v3.stl` / `.step` (~8,9 g en TPU 95A)
 - Reconstruit proprement en CAO (étanche, sans défauts de maillage) en gardant le poids et la souplesse de la V2 pour amortir les chocs, avec l'arc intérieur renforcé (`4,2 mm` contre `~2,5 mm` avant) et des congés dans les angles pour éviter que ça ne déchire.
 
-![Comparaison Aileron V2 vs V3](images/comparison_fin_v2_vs_v3.png)
+![Aileron V3](images/aileron_v3.png)
 
 ## Structure du dépôt
 
