@@ -66,6 +66,7 @@ def main() -> int:
     aileron = load_mesh(TPU_DIR / "jeno5_arnostyle_aileron_v3.stl")
     arm_bmp = load_mesh(TPU_DIR / "jeno5_1.x_arm_arnostyle_v2.stl")
     ant = load_mesh(TPU_DIR / "jeno5_arnostyle_antennas_truerc.stl")
+    xfire = load_mesh(TPU_DIR / "jeno5_arnostyle_crossfire_mount.stl")
 
     print("=== 1. Mesh quality & weight (TPU 95A @ 1.21 g/cm3) ===")
     for name, mesh in [
@@ -73,6 +74,7 @@ def main() -> int:
         ("aileron_v3", aileron),
         ("arm_bumper_v2", arm_bmp),
         ("antennas_truerc", ant),
+        ("crossfire_mount", xfire),
     ]:
         errors.extend(check_mesh_quality(name, mesh))
 
@@ -82,6 +84,9 @@ def main() -> int:
         ("front_bumper_v4 vs cams", bumper, m_cams),
         ("front_bumper_v4 vs standoffs", bumper, m_st),
         ("front_bumper_v4 vs aileron_v3", bumper, aileron),
+        ("front_bumper_v4 vs crossfire_mount", bumper, xfire),
+        ("crossfire_mount vs bottom", xfire, m_bot),
+        ("crossfire_mount vs cams", xfire, m_cams),
         ("aileron_v3 vs top", aileron, m_top),
         ("aileron_v3 vs cams", aileron, m_cams),
         ("aileron_v3 vs standoffs", aileron, m_st),

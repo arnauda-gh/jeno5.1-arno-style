@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build slim Front Bumper 25 deg ArnoStyle V4 (wide camera FOV bevel + under-chin captive Crossfire Immortal-T mount) in FreeCAD."""
+"""Build sleek, rounded/aerodynamic Front Bumper 25 deg ArnoStyle V4 in FreeCAD:
+- Balanced ~3.6 mm front protection wall + full coverage of cam plates and front bottom plate sides (X=±17.4 mm)
+- Rounded outer profile & generous fillets for aerodynamics and impact deflection
+- Wide ~48 deg inner camera FOV bevels on both cheeks and lower bridge
+- Clean underside (no antenna block — Crossfire Immortal-T has its own dedicated mount)
+"""
 
 import json
 import math
@@ -68,59 +73,75 @@ def make_rounded_yz_face(pts_yz, radii, x=0.0):
     return Part.Face(Part.Wire(edges))
 
 
-# 1. Slim symmetric cheeks wrapping cam plates (X=[10,13]) with outer face at X=±15.4 mm (2.4 mm outer wall)
-#    and slim ~2.6 mm front bumper wall parallel to the 25 deg cam plate leading edge.
-X_OUT = 15.4
+# 1. Balanced symmetric cheeks (X_OUT=17.4 mm fully wraps bottom plate corners at X=±16.0 mm and cam plates at ±13.0 mm)
+#    with ~3.6 mm front bumper wall parallel to the 25 deg cam plates and smooth rounded contour.
+X_OUT = 17.4
 X_IN = 9.85
 cheek_pts = [
-    (46.0, -4.6), (59.2, -4.6), (63.7, 0.2), (63.4, 5.2),
-    (50.2, 31.6), (45.6, 33.8), (40.4, 32.5), (40.4, 25.4),
-    (45.5, 22.8), (52.4, 9.2), (49.6, 4.0), (46.0, 0.8),
+    (44.2, -4.8), (60.0, -4.8), (64.8, 0.2), (64.5, 5.6),
+    (51.3, 32.1), (45.8, 34.4), (39.6, 33.0), (39.6, 24.8),
+    (45.2, 22.0), (51.8, 9.8), (48.4, 3.8), (44.2, 1.0),
 ]
-cheek_radii = [1.4, 2.4, 2.4, 2.6, 2.6, 2.4, 1.8, 1.8, 2.4, 2.4, 1.8, 1.2]
+cheek_radii = [1.8, 3.4, 3.6, 3.6, 3.2, 3.0, 2.2, 2.2, 3.0, 2.8, 2.0, 1.4]
 cheek_r = make_rounded_yz_face(cheek_pts, cheek_radii, x=X_IN).extrude(Vector(X_OUT - X_IN, 0, 0))
 cheek_l = make_rounded_yz_face(cheek_pts, cheek_radii, x=-X_OUT).extrude(Vector(X_OUT - X_IN, 0, 0))
 
-# 2. Slim lower chin bridge + integrated under-chin Crossfire Immortal-T skid pod:
-#    - Tucked strictly underneath the bottom plate (Y=51.8, Z=-5.45), well behind the sloped front impact nose.
-#    - Solid 1.75 mm bottom skid wall under sleeves (Z=-9.4) and 1.2 mm under center T-hub cradle.
-#    - Clean rear termination above bottom plate (no thin sliver extending backward on top of carbon).
+# 2. Clean aerodynamic lower chin bridge (smooth flat underside at Z=-4.8 mm, rounded nose, no antenna block)
 chin_pts = [
-    (45.8, -2.5), (47.4, -9.4), (55.6, -9.4), (59.6, -4.8),
-    (63.7, 0.2), (63.4, 4.8), (58.2, 8.4), (53.2, 8.4),
-    (52.2, 2.2), (50.8, 0.0),
+    (48.0, -4.8), (60.0, -4.8), (64.8, 0.2), (64.5, 5.4),
+    (58.8, 8.6), (53.2, 8.6), (52.0, 2.2), (50.6, 0.0), (48.0, -2.5),
 ]
-chin_radii = [1.0, 2.2, 2.4, 2.0, 2.4, 2.4, 2.0, 1.8, 1.4, 0.8]
+chin_radii = [1.6, 3.4, 3.6, 3.4, 2.2, 2.0, 1.6, 1.0, 1.0]
 chin = make_rounded_yz_face(chin_pts, chin_radii, x=-X_OUT).extrude(Vector(2.0 * X_OUT, 0, 0))
 
 bumper_raw = cheek_r.fuse(cheek_l).fuse(chin).removeSplitter()
 
-# 3. Wide camera FOV inner bevels on both cheeks (just like original JeNo / V3 bumper, symmetric):
-#    Slices off the inner front cheek corners at ~50 deg outward from the cam plate leading edge (X=±10.0)
-#    all the way up to the top, plus a 35 deg bevel on the chin top edge for maximum camera FOV.
+# 3. Wide camera FOV inner bevels (~48 deg outward on both cheeks + beveled chin top edge)
 def make_fov_wedge(side: int) -> Part.Shape:
     slope_y_per_z = (47.7 - 61.1) / (31.0 - 4.0)  # -0.4963
 
     def sec_wire(z):
         y_cam = 61.1 + slope_y_per_z * (z - 4.0)
         pts_r = [
-            (0.0, y_cam - 0.6),
-            (9.85, y_cam - 0.6),
-            (13.85, y_cam + 2.75),
-            (13.85, y_cam + 12.0),
-            (0.0, y_cam + 12.0),
+            (0.0, y_cam - 0.5),
+            (9.85, y_cam - 0.5),
+            (14.55, y_cam + 3.95),
+            (14.55, y_cam + 14.0),
+            (0.0, y_cam + 14.0),
         ]
         pts = pts_r if side > 0 else [(-x, y) for x, y in reversed(pts_r)]
         return wire_xy(pts, z)
 
-    return Part.makeLoft([sec_wire(5.8), sec_wire(35.5)], True, True)
+    return Part.makeLoft([sec_wire(5.8), sec_wire(36.0)], True, True)
 
 
 fov_cut_r = make_fov_wedge(+1)
 fov_cut_l = make_fov_wedge(-1)
-chin_fov_cut = Part.Face(wire_yz([(57.2, 8.8), (66.0, 8.8), (66.0, 3.2)], x=-9.85)).extrude(Vector(19.70, 0, 0))
+chin_fov_cut = Part.Face(wire_yz([(57.6, 9.0), (67.0, 9.0), (67.0, 3.4)], x=-9.85)).extrude(Vector(19.70, 0, 0))
 
-# 4. Exact frame cutouts (cam plates, bottom plate, lower standoff, M3 screws)
+# 4. Aerodynamic outer taper along upper cheeks (slims outer upper edge gently above Z=6 mm for a sleeker profile
+#    while keeping full X=±17.4 mm protection over the bottom plate corners!)
+def make_outer_aero_cut(side: int) -> Part.Shape:
+    # Cuts a gentle outer chamfer on the upper front-outside corner (X from 17.4 -> 15.8 at the very top)
+    pts_r = [
+        (17.4, 34.0, 6.0),
+        (17.4, 68.0, 6.0),
+        (15.6, 68.0, 36.0),
+        (15.6, 34.0, 36.0),
+    ]
+    # Build a clean wedge prism outside that slanted plane
+    p0 = Vector(17.5 * side, 34.0, 7.0)
+    p1 = Vector(22.0 * side, 34.0, 7.0)
+    p2 = Vector(22.0 * side, 34.0, 36.5)
+    p3 = Vector(15.9 * side, 34.0, 36.5)
+    vecs = [p0, p1, p2, p3, p0] if side > 0 else [p0, p3, p2, p1, p0]
+    return Part.Face(Part.makePolygon(vecs)).extrude(Vector(0, 36.0, 0))
+
+
+outer_taper_r = make_outer_aero_cut(+1)
+outer_taper_l = make_outer_aero_cut(-1)
+
+# 5. Exact frame cutouts (cam plates, bottom plate, lower standoff, M3 screws)
 cam_tol_face = Part.Face(wire_yz(dxf["cam_tol"], 0.0))
 cam_cut_r = cam_tol_face.copy()
 cam_cut_r.translate(Vector(9.85, 0, 0))
@@ -130,61 +151,49 @@ cam_cut_l.translate(Vector(-13.15, 0, 0))
 cam_cut_l = cam_cut_l.extrude(Vector(3.30, 0, 0))
 
 bot_cut = Part.Face(wire_xy(dxf["bottom_tol"], -2.65)).extrude(Vector(0, 0, 2.80))
-bot_slide_cut = Part.makeBox(34.0, 20.0, 2.80, Vector(-17.0, 38.0, -2.65))
+bot_slide_cut = Part.makeBox(32.5, 22.0, 2.80, Vector(-16.25, 36.0, -2.65))
 
 lo_st_cut = Part.makeCylinder(2.60, 20.4, Vector(-10.2, lo_y, lo_z), Vector(1, 0, 0))
 snap_box = Part.makeBox(20.4, 8.0, 4.1, Vector(-10.2, lo_y - 8.0, lo_z - 2.05))
 snap_box.rotate(Vector(0, lo_y, lo_z), Vector(1, 0, 0), -18.0)
 
-lo_m3_cut = Part.makeCylinder(1.65, 36.0, Vector(-18.0, lo_y, lo_z), Vector(1, 0, 0))
-up_m3_cut = Part.makeCylinder(1.65, 36.0, Vector(-18.0, up_y, up_z), Vector(1, 0, 0))
+lo_m3_cut = Part.makeCylinder(1.65, 38.0, Vector(-19.0, lo_y, lo_z), Vector(1, 0, 0))
+up_m3_cut = Part.makeCylinder(1.65, 38.0, Vector(-19.0, up_y, up_z), Vector(1, 0, 0))
+# Clean recessed M3 screw seats leaving >= 2.0 mm solid clamping wall against cam plates (X=±13.0)
 cb_cuts = [
-    Part.makeCylinder(3.05, 3.0, Vector(14.5, lo_y, lo_z), Vector(1, 0, 0)),
-    Part.makeCylinder(3.05, 3.0, Vector(-14.5, lo_y, lo_z), Vector(-1, 0, 0)),
-    Part.makeCylinder(3.05, 3.0, Vector(14.5, up_y, up_z), Vector(1, 0, 0)),
-    Part.makeCylinder(3.05, 3.0, Vector(-14.5, up_y, up_z), Vector(-1, 0, 0)),
+    Part.makeCylinder(3.10, 5.0, Vector(15.2, lo_y, lo_z), Vector(1, 0, 0)),
+    Part.makeCylinder(3.10, 5.0, Vector(-15.2, lo_y, lo_z), Vector(-1, 0, 0)),
+    Part.makeCylinder(3.10, 5.0, Vector(14.9, up_y, up_z), Vector(1, 0, 0)),
+    Part.makeCylinder(3.10, 5.0, Vector(-14.9, up_y, up_z), Vector(-1, 0, 0)),
 ]
-
-# 5. Under-chin CAPTIVE Crossfire Immortal-T mount (tucked underneath bottom plate at Y=51.8, Z=-5.45):
-#    - Left & right 360-deg CLOSED sleeves (Ø4.4 mm bore, X=[-15.4,-6.2] and [+6.2,+15.4]):
-#      NO open bottom slit -> antenna is mechanically captive and CANNOT pop out in crashes!
-#      Install without unplugging U.FL: slide one tip through right sleeve -> center -> left sleeve,
-#      then pull the center T-hub forward into the rear-entry cradle.
-#    - Center T-hub cradle (X=[-6.2,+6.2], closed bottom & front, open toward -Y for coax exit).
-#    - Optional zip-tie strain-relief channels behind the cradle on either side of the coax.
-ant_y, ant_z = 51.8, -5.45
-ant_closed_sleeves = Part.makeCylinder(2.20, 34.0, Vector(-17.0, ant_y, ant_z), Vector(1, 0, 0))
-ant_hub_cyl = Part.makeCylinder(2.75, 12.4, Vector(-6.2, ant_y, ant_z), Vector(1, 0, 0))
-ant_hub_rear = Part.makeBox(12.4, 8.0, 5.2, Vector(-6.2, ant_y - 8.0, -7.85))
-coax_rear = Part.makeBox(4.4, 10.0, 5.2, Vector(-2.2, 43.0, -7.7))
-ziptie_l = Part.makeBox(2.4, 3.0, 3.8, Vector(-5.8, 46.8, -7.6))
-ziptie_r = Part.makeBox(2.4, 3.0, 3.8, Vector(3.4, 46.8, -7.6))
 
 bumper = bumper_raw.cut(Part.makeCompound([
     fov_cut_r, fov_cut_l, chin_fov_cut,
+    outer_taper_r, outer_taper_l,
     cam_cut_r, cam_cut_l, bot_cut, bot_slide_cut,
     lo_st_cut, snap_box, lo_m3_cut, up_m3_cut,
-    ant_closed_sleeves, ant_hub_cyl, ant_hub_rear, coax_rear, ziptie_l, ziptie_r,
 ] + cb_cuts)).removeSplitter()
 bumper = max(bumper.Solids, key=lambda s: s.Volume)
 
-try:
-    outer_edges = [
-        e for e in bumper.Edges
-        if ((abs(e.BoundBox.XMin + X_OUT) < 0.05 and abs(e.BoundBox.XMax + X_OUT) < 0.05) or
-            (abs(e.BoundBox.XMin - X_OUT) < 0.05 and abs(e.BoundBox.XMax - X_OUT) < 0.05))
-        and e.Length > 2.0
-        and not (isinstance(e.Curve, Part.Circle) and (abs(e.Curve.Radius - 3.05) < 0.25 or abs(e.Curve.Radius - 2.20) < 0.25))
-    ]
-    if outer_edges:
-        bf = bumper.makeFillet(0.8, outer_edges)
-        if bf.isValid():
-            bumper = bf
-except Exception:
-    pass
+# Generous aerodynamic rounding on outer cheek perimeter edges
+for rad in (1.6, 1.2, 0.9):
+    try:
+        outer_edges = [
+            e for e in bumper.Edges
+            if (e.BoundBox.XMax > 15.3 or e.BoundBox.XMin < -15.3)
+            and e.Length > 2.2
+            and not isinstance(e.Curve, Part.Circle)
+        ]
+        if outer_edges:
+            bf = bumper.makeFillet(rad, outer_edges)
+            if bf.isValid() and bf.Volume > 1000:
+                bumper = bf
+                break
+    except Exception:
+        continue
 
 stem = OUT_DIR / "jeno5_1.6_bumper_front_25deg_arnostyle_v4"
 bumper.exportStep(f"{stem}.step")
-m = MeshPart.meshFromShape(Shape=bumper, LinearDeflection=0.06, AngularDeflection=0.12, Relative=False)
+m = MeshPart.meshFromShape(Shape=bumper, LinearDeflection=0.05, AngularDeflection=0.10, Relative=False)
 m.write(f"{stem}.stl")
 print(f"Built {stem.name}: {bumper.Volume:.1f} mm^3 (~{bumper.Volume * 0.00121:.1f} g), facets={m.CountFacets}", flush=True)

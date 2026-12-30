@@ -6,7 +6,7 @@ PYTHON   ?= $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python3)
 FREECAD  ?= $(shell command -v freecadcmd 2>/dev/null || echo "flatpak run --filesystem=host --command=freecadcmd org.freecad.FreeCAD")
 BLENDER  ?= blender
 
-.PHONY: all deps dxf tpu tpu-bumper tpu-aileron tpu-arm tpu-antennas verify images-2d images-3d images clean help
+.PHONY: all deps dxf tpu tpu-bumper tpu-aileron tpu-arm tpu-antennas tpu-crossfire verify images-2d images-3d images clean help
 
 all: dxf tpu verify images ## Tout regénérer (DXF, TPU, vérifications, images 2D & 3D)
 
@@ -30,7 +30,10 @@ tpu-arm: dxf ## Générer le bumper de bras V2 (STEP + STL)
 tpu-antennas: dxf ## Générer le support double antenne TrueRC (STEP + STL)
 	$(FREECAD) scripts/build_antennas_truerc.py
 
-tpu: tpu-bumper tpu-aileron tpu-arm tpu-antennas ## Générer tous les TPU dans 02-tpu/
+tpu-crossfire: dxf ## Générer le support Crossfire Immortal-T dédié (STEP + STL)
+	$(FREECAD) scripts/build_crossfire_mount.py
+
+tpu: tpu-bumper tpu-aileron tpu-arm tpu-antennas tpu-crossfire ## Générer tous les TPU dans 02-tpu/
 
 verify: dxf ## Vérifier étanchéité, poids et collisions des TPU
 	$(PYTHON) scripts/verify_tpus.py

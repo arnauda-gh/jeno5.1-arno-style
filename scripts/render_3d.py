@@ -229,18 +229,19 @@ def add_camera(pos, target, lens=50):
 
 IMGS.mkdir(parents=True, exist_ok=True)
 
-# 1. Unified TPU kit studio shot
+# 1. Unified TPU kit studio shot (all 5 custom pieces together)
 print(">>> Rendering 1/2: images/tpu_kit.png", flush=True)
 clear_scene()
-setup_render(1600, 680)
+setup_render(1800, 680)
 m_tpu = make_realistic_tpu_mat()
-import_centered(TPU_DIR / "jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl", m_tpu, (+0.80, 0.0), rot_z=0.40)
-import_centered(TPU_DIR / "jeno5_arnostyle_aileron_v3.stl", m_tpu, (+0.26, 0.0), rot_z=0.55)
-import_centered(TPU_DIR / "jeno5_arnostyle_antennas_truerc.stl", m_tpu, (-0.28, 0.0), rot_z=math.pi - 0.30)
-import_centered(TPU_DIR / "jeno5_1.x_arm_arnostyle_v2.stl", m_tpu, (-0.78, 0.0), rot_z=-0.50)
+import_centered(TPU_DIR / "jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl", m_tpu, (+0.95, 0.0), rot_z=0.38)
+import_centered(TPU_DIR / "jeno5_arnostyle_aileron_v3.stl", m_tpu, (+0.45, 0.0), rot_z=0.55)
+import_centered(TPU_DIR / "jeno5_arnostyle_antennas_truerc.stl", m_tpu, (-0.05, 0.0), rot_z=math.pi - 0.30)
+import_centered(TPU_DIR / "jeno5_arnostyle_crossfire_mount.stl", m_tpu, (-0.52, 0.0), rot_z=math.pi - 0.35)
+import_centered(TPU_DIR / "jeno5_1.x_arm_arnostyle_v2.stl", m_tpu, (-0.98, 0.0), rot_z=-0.50)
 add_floor(z=0.0)
-add_lights(center=(0, 0, 0.18), dist=2.8)
-add_camera(pos=(0.0, 2.70, 1.12), target=(0.0, 0.0, 0.17), lens=50)
+add_lights(center=(0, 0, 0.18), dist=3.1)
+add_camera(pos=(0.0, 2.95, 1.18), target=(0.0, 0.0, 0.16), lens=48)
 bpy.context.scene.render.filepath = str(IMGS / "tpu_kit.png")
 bpy.ops.render.render(write_still=True)
 
@@ -259,6 +260,7 @@ import_stl(REF_DIR / "vtx_walksnail.stl", m_vtx)
 import_stl(TPU_DIR / "jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl", m_tpu)
 import_stl(TPU_DIR / "jeno5_arnostyle_aileron_v3.stl", m_tpu)
 import_stl(TPU_DIR / "jeno5_arnostyle_antennas_truerc.stl", m_tpu)
+import_stl(TPU_DIR / "jeno5_arnostyle_crossfire_mount.stl", m_tpu)
 for ap in arm_poses:
     import_stl(
         TPU_DIR / "jeno5_1.x_arm_arnostyle_v2.stl",
