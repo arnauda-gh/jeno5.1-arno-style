@@ -87,7 +87,7 @@ make help   # liste toutes les cibles (dxf, tpu, verify, images-2d, images-3d, c
 ## Usage de l'IA
 
 - **Conception manuelle :** design de la frame carbone (`dxf v1` à `v5`), intégration du Walksnail Avatar HD V2 Pro, guide d'usinage et premiers prototypes TPU.
-- **Assisté par IA :** organisation du dépôt, conception/modification des TPU actuels (front bumper V4, support Crossfire, aileron V3, bumpers de bras V2, support antennes TrueRC), visuels et documentation. L'aileron V3 et les bumpers de bras V2 sont testés et validés ; le front bumper V4, le support Crossfire et le support antennes TrueRC restent à tester.
+- **Assisté par IA :** organisation du dépôt, conception/modification des TPU actuels (front bumper V4, support Crossfire, aileron V3, bumpers de bras V2, support antennes TrueRC), visuels et documentation. Tous les TPU sont imprimés, montés et validés.
 
 ## Crédits
 
