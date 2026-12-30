@@ -171,21 +171,30 @@ def main():
     arm_raw = extract_plate(msp, 60, 120, 0.0, 0.0)
     mc_x, mc_y = [(x, y) for x, y, r in arm_raw["circles"] if abs(r - 3.5) < 0.2][0]
     arm_pts = [[p[0] - mc_x, p[1] - mc_y] for p in arm_raw["outer"]]
+    arm_holes = [[[p[0] - mc_x, p[1] - mc_y] for p in hl] for hl in arm_raw["holes"]]
     motor_holes = [[x - mc_x, y - mc_y, r] for x, y, r in arm_raw["circles"] if y > mc_y - 20]
 
     p_arm = Polygon(arm_pts).buffer(0)
-    p_arm_tip = p_arm.intersection(box(-25, -11.2, 25, 30))
+    p_arm_tip = p_arm.intersection(box(-25, -10.6, 25, 30))
     p_arm_tol = p_arm.buffer(0.16, join_style=2, quad_segs=8).simplify(0.05, preserve_topology=True)
-    p_base_outer = p_arm_tip.buffer(2.0, join_style=1, quad_segs=12)
-    nose_arc = Point(0, 0).buffer(18.5, resolution=48).intersection(box(-14.5, 6.5, 14.5, 26.0))
-    p_outer = unary_union([p_base_outer, nose_arc]).buffer(0.4, join_style=1).buffer(-0.4, join_style=1).simplify(0.06, preserve_topology=True)
-    p_skid = p_base_outer.buffer(-1.0, join_style=1, quad_segs=12).simplify(0.06, preserve_topology=True)
+    # Slim collar following the carbon arm contour closely (+1.7 mm/side, ~24.9 mm wide max — no bulky side flare!)
+    p_outer = p_arm_tip.buffer(1.7, join_style=1, quad_segs=12).simplify(0.06, preserve_topology=True)
+    p_skid = p_outer.buffer(-0.85, join_style=1, quad_segs=12).simplify(0.06, preserve_topology=True)
+
+    # Extract arm tip ventilation hole (exact DXF cutout ahead of motor screws)
+    tip_holes = []
+    for hl in arm_holes:
+        ph = Polygon(hl).buffer(0)
+        if ph.centroid.y > 5.0:
+            ph_s = ph.simplify(0.05, preserve_topology=True)
+            tip_holes.append([[round(x, 3), round(y, 3)] for x, y in list(ph_s.exterior.coords)[:-1]])
 
     arm_data = {
         "arm_exact": [[round(x, 3), round(y, 3)] for x, y in list(p_arm.simplify(0.04, preserve_topology=True).exterior.coords)[:-1]],
         "arm_tol": [[round(x, 3), round(y, 3)] for x, y in list(p_arm_tol.exterior.coords)[:-1]],
         "outer_collar": [[round(x, 3), round(y, 3)] for x, y in list(p_outer.exterior.coords)[:-1]],
         "skid_bevel": [[round(x, 3), round(y, 3)] for x, y in list(p_skid.exterior.coords)[:-1]],
+        "tip_holes": tip_holes,
         "motor_holes": motor_holes,
     }
     (BUILD / "arm_polys.json").write_text(json.dumps(arm_data))
@@ -225,8 +234,8 @@ def main():
         arm_poses.append({"x": float(mx), "y": float(my), "rot_z": rot_z})
     (BUILD / "arm_poses.json").write_text(json.dumps(arm_poses, indent=2))
 
-    # Single exact 6mm arm tip for arm bumper collision check
-    m_arm_single = extrude_plate_xy({"outer": arm_pts, "holes": [], "circles": motor_holes}, 0.0, 6.0)
+    # Single exact 6mm arm tip for arm bumper collision check (including tip airflow cutout)
+    m_arm_single = extrude_plate_xy({"outer": arm_pts, "holes": arm_holes, "circles": motor_holes}, 0.0, 6.0)
 
     # Standoffs (6 x 25mm vertical + 2 x 20mm horizontal)
     sts = []

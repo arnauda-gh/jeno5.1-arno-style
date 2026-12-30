@@ -215,7 +215,7 @@ fin = fin_body.cut(Part.makeCompound(
 )).removeSplitter()
 fin = max(fin.Solids, key=lambda s: s.Volume)
 
-stem = OUT_DIR / "jeno5_arnostyle_fin_v3"
+stem = OUT_DIR / "jeno5_arnostyle_aileron_v3"
 fin.exportStep(f"{stem}.step")
 m = MeshPart.meshFromShape(Shape=fin, LinearDeflection=0.06, AngularDeflection=0.12, Relative=False)
 m.write(f"{stem}.stl")

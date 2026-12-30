@@ -63,14 +63,14 @@ def main() -> int:
     m_bell_2406.apply_translation([0.0, 0.0, 13.5])
 
     bumper = load_mesh(TPU_DIR / "jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl")
-    fin = load_mesh(TPU_DIR / "jeno5_arnostyle_fin_v3.stl")
+    aileron = load_mesh(TPU_DIR / "jeno5_arnostyle_aileron_v3.stl")
     arm_bmp = load_mesh(TPU_DIR / "jeno5_1.x_arm_arnostyle_v2.stl")
     ant = load_mesh(TPU_DIR / "jeno5_arnostyle_antennas_truerc.stl")
 
     print("=== 1. Mesh quality & weight (TPU 95A @ 1.21 g/cm3) ===")
     for name, mesh in [
         ("front_bumper_v4", bumper),
-        ("fin_v3", fin),
+        ("aileron_v3", aileron),
         ("arm_bumper_v2", arm_bmp),
         ("antennas_truerc", ant),
     ]:
@@ -81,10 +81,10 @@ def main() -> int:
         ("front_bumper_v4 vs bottom", bumper, m_bot),
         ("front_bumper_v4 vs cams", bumper, m_cams),
         ("front_bumper_v4 vs standoffs", bumper, m_st),
-        ("front_bumper_v4 vs fin_v3", bumper, fin),
-        ("fin_v3 vs top", fin, m_top),
-        ("fin_v3 vs cams", fin, m_cams),
-        ("fin_v3 vs standoffs", fin, m_st),
+        ("front_bumper_v4 vs aileron_v3", bumper, aileron),
+        ("aileron_v3 vs top", aileron, m_top),
+        ("aileron_v3 vs cams", aileron, m_cams),
+        ("aileron_v3 vs standoffs", aileron, m_st),
         ("arm_bumper_v2 vs arm_single", arm_bmp, m_arm),
         ("arm_bumper_v2 vs motor_bell_2406", arm_bmp, m_bell_2406),
         ("antennas_truerc vs bottom", ant, m_bot),

@@ -34,7 +34,7 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 - **Moteurs :** 2406 (ou 2207 / 2306)
 - **Antennes VTX :** double stick TrueRC 5.8 GHz LHCP (U.FL)
 - **Antenne RX/TX :** TBS Crossfire Immortal-T intégrée sous le front bumper V4
-- **TPU :** `jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl`, `jeno5_arnostyle_fin_v3.stl`, `jeno5_1.x_arm_arnostyle_v2.stl`, `jeno5_arnostyle_antennas_truerc.stl`, `jeno5_1.5+_bumper_back.stl`
+- **TPU :** `jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl`, `jeno5_arnostyle_aileron_v3.stl`, `jeno5_1.x_arm_arnostyle_v2.stl`, `jeno5_arnostyle_antennas_truerc.stl`, `jeno5_1.5+_bumper_back.stl`
 
 ## Découpe & usinage (`01-frame/`)
 
@@ -54,9 +54,9 @@ Version compacte et rabaissée du châssis [WE-are-FPV/JeNo-5.1](https://github.
 ![Kit TPU ArnoStyle](images/tpu_kit.png)
 
 - **Front bumper 25° V4** (`jeno5_1.6_bumper_front_25deg_arnostyle_v4.stl` / `.step`, ~5,7 g) — fin et symétrique d'après le `dxf v5`, chanfreins intérieurs (~50°) sur les joues et le pont inférieur pour dégager le champ de vision caméra. Support **Crossfire Immortal-T** intégré sous la bottom plate (manchons fermés `Ø4,4 mm` de chaque côté pour que l'antenne ne puisse pas sortir, logement central ouvert à l'arrière pour le coax + passages rilsans).
-- **Aileron V3** (`jeno5_arnostyle_fin_v3.stl` / `.step`, ~5,8 g) — s'arrête juste derrière les vis avant (`Y = 22,8 mm`) pour laisser un maximum de place à la LiPo, profil affiné et arrondi à l'avant qui s'élargit vers l'arrière, fixation centrale étroite (`11 mm`) sur l'entretoise supérieure, ajouré avec arc intérieur renforcé (`≥4 mm`).
+- **Aileron V3** (`jeno5_arnostyle_aileron_v3.stl` / `.step`, ~5,8 g) — s'arrête juste derrière les vis avant (`Y = 22,8 mm`) pour laisser un maximum de place à la LiPo, profil affiné et arrondi à l'avant qui s'élargit vers l'arrière, fixation centrale étroite (`11 mm`) sur l'entretoise supérieure, ajouré avec arc intérieur renforcé (`≥4 mm`).
 - **Support double antenne TrueRC** (`jeno5_arnostyle_antennas_truerc.stl` / `.step`, ~5,9 g) — clips fins en C (`1,5 mm` de paroi, ouverts côté VTX pour zéro surépaisseur devant les entretoises) sur les **entretoises arrière 25 mm** (`X = ±11,5 mm`), séparés en bas pour le passage des câbles / bumper arrière, tubes en V `Ø4,2 mm` compatibles sticks **TrueRC Matchstick / Singularity** avec fentes latérales `1,9 mm`.
-- **Bumpers de bras V2** (`jeno5_1.x_arm_arnostyle_v2.stl` / `.step`, ~4,4 g / bras) — semelle pleine `2,0 mm` prise sous les 4 vis moteur M3 (lamages `Ø6,2 mm`, `1,2 mm` sous têtes — vis M3×9 ou M3×10), chaussette complète `2,0 mm` et garde-cloche profil bas (`Ø32,2 mm` interne, compatible moteurs **2406**, 2207 et 2306).
+- **Bumpers de bras V2** (`jeno5_1.x_arm_arnostyle_v2.stl` / `.step`, ~3,2 g / bras) — profil affiné (`24,9 mm` de large, paroi `1,7 mm`), semelle `2,0 mm` prise sous les 4 vis moteur M3 (lamages `Ø6,2 mm`, vis M3×9 ou M3×10) avec **trou d'aération du bout de bras débouché** pour le flux d'air, garde-cloche profil bas (`Ø32,2 mm` interne, compatible moteurs **2406**, 2207 et 2306).
 
 ## Structure du dépôt
 

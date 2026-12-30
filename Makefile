@@ -6,7 +6,7 @@ PYTHON   ?= $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python3)
 FREECAD  ?= $(shell command -v freecadcmd 2>/dev/null || echo "flatpak run --filesystem=host --command=freecadcmd org.freecad.FreeCAD")
 BLENDER  ?= blender
 
-.PHONY: all deps dxf tpu tpu-bumper tpu-fin tpu-arm tpu-antennas verify images-2d images-3d images clean help
+.PHONY: all deps dxf tpu tpu-bumper tpu-aileron tpu-arm tpu-antennas verify images-2d images-3d images clean help
 
 all: dxf tpu verify images ## Tout regénérer (DXF, TPU, vérifications, images 2D & 3D)
 
@@ -21,8 +21,8 @@ dxf: ## Extraire les contours exacts et les STL de référence depuis le dernier
 tpu-bumper: dxf ## Générer le front bumper V4 (STEP + STL)
 	$(FREECAD) scripts/build_front_bumper.py
 
-tpu-fin: dxf ## Générer l'aileron V3 (STEP + STL)
-	$(FREECAD) scripts/build_fin.py
+tpu-aileron: dxf ## Générer l'aileron V3 (STEP + STL)
+	$(FREECAD) scripts/build_aileron.py
 
 tpu-arm: dxf ## Générer le bumper de bras V2 (STEP + STL)
 	$(FREECAD) scripts/build_arm_bumper.py
@@ -30,7 +30,7 @@ tpu-arm: dxf ## Générer le bumper de bras V2 (STEP + STL)
 tpu-antennas: dxf ## Générer le support double antenne TrueRC (STEP + STL)
 	$(FREECAD) scripts/build_antennas_truerc.py
 
-tpu: tpu-bumper tpu-fin tpu-arm tpu-antennas ## Générer tous les TPU dans 02-tpu/
+tpu: tpu-bumper tpu-aileron tpu-arm tpu-antennas ## Générer tous les TPU dans 02-tpu/
 
 verify: dxf ## Vérifier étanchéité, poids et collisions des TPU
 	$(PYTHON) scripts/verify_tpus.py
