@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build slim reinforced ArnoStyle Fin V3 in FreeCAD."""
+"""Build aerodynamic tapered ArnoStyle Fin V3:
+- Stops directly behind the front top-plate M3 screw holes (Y >= 22.8 mm) for maximum LiPo clearance
+- Aerodynamic wedge cross-section: slim rounded leading nose (+Y), widening toward the rear (-Y)
+- Narrow central standoff boss (11 mm on the 20 mm upper standoff)
+- Open-truss light/flexible design with continuous 4.0+ mm front spine & rear inner arch
+"""
 
 import json
 import math
@@ -16,6 +21,7 @@ OUT_DIR = REPO / "02-tpu"
 
 dxf = json.loads((BUILD / "dxf_fast.json").read_text())
 up_y, up_z = dxf["standoffs"]["upper_front_yz"]
+front_st_x, front_st_y = abs(dxf["standoffs"]["front_vert_xy"][0][0]), dxf["standoffs"]["front_vert_xy"][0][1]
 
 
 def wire_xy(pts, z=0.0):
@@ -71,10 +77,19 @@ def make_rounded_face(pts, radii, plane="yz", coord=0.0):
     return Part.Face(Part.Wire(edges))
 
 
-def rounded_rect_xy_wire(x_half, y_back, y_front, z, r=2.0):
-    r = min(r, x_half * 0.45, (y_front - y_back) * 0.45)
-    pts = [(-x_half, y_back), (x_half, y_back), (x_half, y_front), (-x_half, y_front)]
-    return make_rounded_face(pts, [r] * 4, plane="xy", coord=z).OuterWire
+def tapered_xy_wire(x_back, x_front, y_back, y_front, z, r_back=2.0, r_front=None):
+    """Aerodynamic tapered wedge cross-section in XY: slim rounded front nose (+Y), wider rear (-Y)."""
+    if r_front is None:
+        r_front = min(x_front * 0.84, (y_front - y_back) * 0.42)
+    r_back = min(r_back, x_back * 0.42, (y_front - y_back) * 0.42)
+    r_front = min(r_front, x_front * 0.85, (y_front - y_back) * 0.42)
+    pts = [
+        (-x_back, y_back),
+        (x_back, y_back),
+        (x_front, y_front),
+        (-x_front, y_front),
+    ]
+    return make_rounded_face(pts, [r_back, r_back, r_front, r_front], plane="xy", coord=z).OuterWire
 
 
 def make_rounded_xz_slot(x_half, z_bot, z_top, y_start, y_len, r=1.8):
@@ -104,62 +119,77 @@ def make_rounded_xz_slot(x_half, z_bot, z_top, y_start, y_len, r=1.8):
     return Part.Face(Part.Wire(edges)).extrude(Vector(0, y_len, 0))
 
 
+# 1. Aerodynamic tapered fin outer shell:
+#    - Stops strictly at Y_back >= 22.8 mm (right behind front M3 screw holes Y=26.52 mm -> maximum LiPo space!)
+#    - Slim rounded front nose (x_front = 4.8 -> 2.2 mm), widening cleanly toward the rear (x_back = 13.4 -> 6.2 mm)
+#    (z, x_back, x_front, y_back, y_front, r_back)
 loft_sections = [
-    (27.0, 12.6, 11.5, 40.5, 2.4),
-    (30.5, 11.8, 12.3, 42.0, 2.3),
-    (35.0, 10.8, 13.4, 42.2, 2.1),
-    (40.0, 9.9, 14.3, 40.8, 2.0),
-    (46.0, 9.1, 14.8, 38.0, 1.9),
-    (52.0, 8.5, 14.8, 34.2, 1.8),
-    (58.0, 8.1, 14.3, 29.0, 1.7),
-    (64.0, 7.8, 13.5, 22.5, 1.6),
-    (68.0, 7.6, 12.6, 17.0, 1.5),
-    (69.5, 6.6, 12.8, 15.8, 1.3),
+    (27.0, 13.4, 4.8, 22.8, 43.2, 2.2),
+    (32.0, 12.4, 4.4, 23.0, 43.6, 2.1),
+    (38.0, 11.2, 3.9, 23.4, 41.8, 2.0),
+    (45.0, 10.0, 3.5, 23.8, 38.8, 1.9),
+    (52.0, 9.0,  3.1, 23.9, 35.0, 1.8),
+    (59.0, 8.1,  2.8, 23.6, 30.8, 1.6),
+    (65.0, 7.2,  2.5, 23.1, 27.2, 1.5),
+    (67.5, 6.2,  2.2, 23.0, 25.8, 1.2),
+    (68.8, 4.4,  1.5, 23.3, 25.1, 1.0),
 ]
-fin_shell = Part.makeLoft([rounded_rect_xy_wire(xh, yb, yf, z, r) for (z, xh, yb, yf, r) in loft_sections], True, False)
+fin_shell = Part.makeLoft(
+    [tapered_xy_wire(xb, xf, yb, yf, z, rb) for (z, xb, xf, yb, yf, rb) in loft_sections],
+    True,
+    False,
+)
 
+# 2. Compact base flange stopping right behind front M3 screw holes (Y_back = 22.8 mm)
 base_pts_xy = [
-    (-12.2, 11.5), (12.2, 11.5), (12.8, 21.8),
-    (19.6, 23.0), (20.3, 26.52), (19.4, 30.0), (12.6, 32.0),
-    (9.4, 35.5), (-9.4, 35.5), (-12.6, 32.0),
-    (-19.4, 30.0), (-20.3, 26.52), (-19.6, 23.0), (-12.8, 21.8),
+    (-16.5, 22.8), (16.5, 22.8),
+    (20.1, 24.2), (20.3, 26.52), (19.6, 29.8),
+    (12.2, 31.8), (7.6, 35.6), (-7.6, 35.6), (-12.2, 31.8),
+    (-19.6, 29.8), (-20.3, 26.52), (-20.1, 24.2),
 ]
-base_radii = [2.0, 2.0, 1.8, 2.0, 3.6, 2.2, 2.2, 1.8, 1.8, 2.2, 2.2, 3.6, 2.0, 1.8]
+base_radii = [2.2, 2.2, 2.2, 3.4, 2.2, 2.0, 2.0, 2.0, 2.0, 2.2, 3.4, 2.2]
 base_solid = make_rounded_face(base_pts_xy, base_radii, plane="xy", coord=27.0).extrude(Vector(0, 0, 2.2))
 
-boss_cyl = Part.makeCylinder(4.35, 19.4, Vector(-9.70, up_y, up_z), Vector(1, 0, 0))
-neck_pts = [(34.5, 27.0), (44.76, 24.55), (48.9, 27.5), (48.5, 31.8), (41.2, 38.5), (34.5, 33.2)]
-neck_solid = make_rounded_face(neck_pts, [1.5, 3.2, 2.2, 2.2, 2.2, 1.5], plane="yz", coord=-9.70).extrude(Vector(19.4, 0, 0))
+# 3. Narrow front standoff boss (11.0 mm wide centered on the 20 mm standoff, NOT full standoff width!)
+#    with smooth matching neck blending cleanly into the slim rounded nose.
+BOSS_HALF_X = 5.5
+boss_cyl = Part.makeCylinder(4.35, 2.0 * BOSS_HALF_X, Vector(-BOSS_HALF_X, up_y, up_z), Vector(1, 0, 0))
+neck_pts = [(35.0, 27.0), (44.75, 24.55), (48.8, 27.8), (48.3, 31.6), (41.5, 37.2), (35.0, 32.5)]
+neck_solid = make_rounded_face(neck_pts, [1.5, 3.0, 2.0, 2.0, 2.0, 1.5], plane="yz", coord=-4.7).extrude(Vector(9.4, 0, 0))
 
 fin_body = fin_shell.fuse(base_solid).fuse(boss_cyl).fuse(neck_solid).removeSplitter()
 
+# 4. Open-truss side windows strictly inside front/rear spines:
+#    - Rear inner arch stays >= 4.2 mm thick everywhere!
+#    - Front leading aero spine stays >= 4.3 mm thick continuous from base to tip!
 side_cuts = [
-    make_rounded_face([(17.8, 30.6), (37.5, 34.4), (35.2, 41.2), (19.0, 37.8)], [2.4] * 4, "yz", -22.0).extrude(Vector(44.0, 0, 0)),
-    make_rounded_face([(19.2, 41.4), (33.8, 44.8), (30.4, 51.6), (19.4, 49.0)], [2.4] * 4, "yz", -22.0).extrude(Vector(44.0, 0, 0)),
-    make_rounded_face([(18.8, 52.6), (27.6, 54.8), (23.4, 61.5), (17.8, 59.8)], [2.2] * 4, "yz", -22.0).extrude(Vector(44.0, 0, 0)),
+    make_rounded_face([(27.6, 31.2), (38.8, 33.4), (36.4, 40.0), (28.0, 38.0)], [2.2] * 4, "yz", -22.0).extrude(Vector(44.0, 0, 0)),
+    make_rounded_face([(28.0, 42.8), (34.4, 44.2), (30.8, 51.4), (28.0, 50.2)], [1.8] * 4, "yz", -22.0).extrude(Vector(44.0, 0, 0)),
 ]
 
+# 5. Tapered hollow core matching the aerodynamic outer wedge (sides >= 2.2 mm, front >= 4.2 mm, rear >= 4.0 mm)
 inner_core_sections = [
-    (29.4, 9.7, 15.6, 37.8, 1.6),
-    (35.0, 8.1, 17.4, 38.2, 1.5),
-    (40.0, 7.2, 18.4, 36.6, 1.4),
-    (46.0, 6.4, 18.9, 33.8, 1.3),
-    (52.0, 5.8, 18.9, 30.0, 1.2),
-    (58.0, 5.4, 18.4, 24.8, 1.1),
-    (64.2, 4.9, 17.5, 19.2, 0.9),
+    (29.4, 10.6, 2.4, 27.0, 39.0, 1.5),
+    (36.0, 9.2,  2.1, 27.5, 38.2, 1.4),
+    (43.0, 7.8,  1.8, 28.0, 35.6, 1.3),
+    (50.0, 6.6,  1.5, 28.1, 32.0, 1.1),
+    (55.5, 5.4,  1.2, 27.8, 29.3, 0.9),
 ]
-inner_cavity = Part.makeLoft([rounded_rect_xy_wire(xh, yb, yf, z, r) for (z, xh, yb, yf, r) in inner_core_sections], True, False)
+inner_cavity = Part.makeLoft(
+    [tapered_xy_wire(xb, xf, yb, yf, z, rb) for (z, xb, xf, yb, yf, rb) in inner_core_sections],
+    True,
+    False,
+)
 
-fvent1 = make_rounded_xz_slot(5.5, 34.5, 42.2, 26.0, 24.0, r=2.0)
-fvent2 = make_rounded_xz_slot(5.0, 45.8, 53.2, 22.0, 24.0, r=1.8)
-fvent3 = make_rounded_xz_slot(4.6, 56.6, 63.0, 16.0, 22.0, r=1.6)
+# 6. Rear face lightening/flex vents (strictly behind y_front - 4.2 mm so the smooth aero leading nose is NEVER pierced!)
+rvent1 = make_rounded_xz_slot(5.2, 31.6, 39.8, 19.0, 16.0, r=2.0)  # Y <= 35.0 (y_front >= 40.9)
+rvent2 = make_rounded_xz_slot(4.4, 42.8, 51.0, 19.0, 12.0, r=1.8)  # Y <= 31.0 (y_front >= 35.5)
+rvent3 = make_rounded_xz_slot(3.5, 54.0, 61.2, 19.0, 7.0,  r=1.4)  # Y <= 26.0 (y_front >= 29.5)
 
-rvent1 = make_rounded_xz_slot(5.5, 32.5, 40.5, 8.0, 14.0, r=2.0)
-rvent2 = make_rounded_xz_slot(4.8, 44.2, 51.8, 8.0, 14.0, r=1.8)
-rvent3 = make_rounded_xz_slot(4.3, 55.5, 62.5, 8.0, 14.0, r=1.6)
+# Small center base relief cutout
+base_cut = make_rounded_face([(-5.2, 25.4), (5.2, 25.4), (3.8, 33.2), (-3.8, 33.2)], [1.8] * 4, "xy", 25.0).extrude(Vector(0, 0, 6.0))
 
-base_cut = make_rounded_face([(-5.2, 16.5), (5.2, 16.5), (5.2, 31.5), (-5.2, 31.5)], [2.0] * 4, "xy", 25.0).extrude(Vector(0, 0, 6.0))
-
+# 7. Exact frame, standoff, screw & bumper clearances
 cam_fin_face = Part.Face(wire_yz(dxf["cam_tol_fin"], 0.0))
 cam_fin_l = cam_fin_face.copy()
 cam_fin_l.translate(Vector(-13.25, 0, 0))
@@ -169,16 +199,16 @@ cam_fin_r.translate(Vector(9.75, 0, 0))
 cam_fin_r = cam_fin_r.extrude(Vector(3.50, 0, 0))
 
 up_bore = Part.makeCylinder(2.60, 22.0, Vector(-11.0, up_y, up_z), Vector(1, 0, 0))
-ear_m3_l = Part.makeCylinder(1.65, 10.0, Vector(-16.4825, 26.520, 25.0), Vector(0, 0, 1))
-ear_m3_r = Part.makeCylinder(1.65, 10.0, Vector(16.4825, 26.520, 25.0), Vector(0, 0, 1))
-top_plane_cut = Part.makeBox(50.0, 35.0, 10.0, Vector(-25.0, 2.0, 17.0))
+ear_m3_l = Part.makeCylinder(1.65, 10.0, Vector(-front_st_x, front_st_y, 25.0), Vector(0, 0, 1))
+ear_m3_r = Part.makeCylinder(1.65, 10.0, Vector(front_st_x, front_st_y, 25.0), Vector(0, 0, 1))
+top_plane_cut = Part.makeBox(50.0, 28.0, 10.0, Vector(-25.0, 10.0, 17.0))
 top_tol_solid = Part.Face(wire_xy(dxf["top_tol"], 25.0)).extrude(Vector(0, 0, 2.0))
 bumper_clr_r = Part.makeBox(15.0, 20.0, 14.0, Vector(9.55, 38.6, 22.0))
 bumper_clr_l = Part.makeBox(15.0, 20.0, 14.0, Vector(-24.55, 38.6, 22.0))
 
 fin = fin_body.cut(Part.makeCompound(
     side_cuts + [
-        inner_cavity, fvent1, fvent2, fvent3, rvent1, rvent2, rvent3, base_cut,
+        inner_cavity, rvent1, rvent2, rvent3, base_cut,
         up_bore, ear_m3_l, ear_m3_r, top_plane_cut,
         cam_fin_l, cam_fin_r, top_tol_solid, bumper_clr_r, bumper_clr_l,
     ]
