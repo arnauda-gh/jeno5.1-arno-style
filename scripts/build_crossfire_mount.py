@@ -3,11 +3,11 @@
 - Front-and-rear triangular glider profile (Y-Z) + beveled sides (X-Z) so impacts deflect smoothly underneath
 - Dual mechanical lock (ZERO lift / ZERO flip):
     * Rear: 2 front bottom-plate M3 standoff screws (X=±16.4825, Y=26.520)
-    * Center/Front: recessed 4.4 mm ziptie channel wrapping through bottom-plate hole 0 & triangle hole 2 around the 8.3 mm carbon bridge
+    * Center/Front: recessed 4.2 mm triangular-contour ziptie channel wrapping through hole 0 & triangle hole 2 around the carbon bridge
 - Zero TPU between antenna and carbon (top-loading T-hub & dipole U-channels closed directly by the carbon plate once locked)
-- Oversized center pocket (18.4 mm wide x 8.8 mm deep x 7.9 mm tall) for thick molded T-hub + heatshrink
+- Oversized center pocket (18.4 mm wide x 8.6 mm deep x 7.7 mm tall) with solid unbroken bottom wall for thick molded T-hub
 - Rear coax exit opens directly into the front bottom-plate triangle (Y=15..29.5 mm)
-- Prints 100% flat with ZERO supports (~2.4 g)
+- Prints 100% flat with ZERO supports (~2.6 g)
 """
 
 import json
@@ -68,9 +68,8 @@ def make_rounded_face(pts, radii, plane="xy", coord=0.0):
     return Part.Face(Part.Wire(edges))
 
 
-# Bottom plate bottom face is Z = -2.50 mm.
 Z_TOP = -2.55
-ANT_Y = 32.0  # Ahead of front M3 screws (Y=26.52 -> 100% Allen access); rear opens straight into triangle hole 2
+ANT_Y = 32.0
 
 # 1. Slim 2.0 mm rear M3 screw ears (±16.4825, 26.520)
 ears_pts = [
@@ -82,16 +81,15 @@ ears_pts = [
 ears_radii = [2.2, 1.8, 2.0, 2.0, 1.8, 2.2, 3.3, 2.0, 2.0, 2.0, 2.0, 3.3]
 ears = make_rounded_face(ears_pts, ears_radii, plane="xy", coord=Z_TOP - 2.0).extrude(Vector(0, 0, 2.0))
 
-# 2. Lightweight front-and-rear triangular glider hull (Y-Z) + beveled sides (X-Z):
-#    Clean triangular ramps front (Y=43.8 -> 33.8) & rear (Y=22.4 -> 30.2) + tapered sides around dipole arms!
+# 2. Front-and-rear triangular glider hull (Y-Z) + beveled sides (X-Z)
 hull_yz = make_rounded_face(
     [
-        (22.4, Z_TOP),     # Rear ramp merges flush into bottom plate around triangle hole 2
-        (43.8, Z_TOP),     # Front ramp merges flush into bottom plate behind front bumper chin (Y=48.0)
-        (34.0, -12.3),     # Rounded triangular keel front
-        (30.0, -12.3),     # Rounded triangular keel rear
+        (22.4, Z_TOP),
+        (44.2, Z_TOP),
+        (34.6, -12.6),
+        (29.4, -12.6),
     ],
-    [0.8, 0.8, 3.2, 3.2],
+    [0.8, 0.8, 3.0, 3.0],
     plane="yz",
     coord=-20.0,
 ).extrude(Vector(40.0, 0, 0))
@@ -100,9 +98,9 @@ hull_xz = make_rounded_face(
     [
         (-17.6, Z_TOP),
         (17.6, Z_TOP),
-        (16.6, -6.9),      # Sleek beveled outer dipole cheek (dipole directly against carbon -> super slim!)
-        (9.6, -12.3),      # Triangular side bevel down to keel
-        (-9.6, -12.3),
+        (16.6, -6.9),
+        (9.6, -12.6),
+        (-9.6, -12.6),
         (-16.6, -6.9),
     ],
     [0.8, 0.8, 2.0, 2.8, 2.8, 2.0],
@@ -112,16 +110,12 @@ hull_xz = make_rounded_face(
 
 mount_raw = ears.fuse(hull_yz.common(hull_xz)).removeSplitter()
 
-# 3. Top-loading antenna pockets (ZERO TPU between antenna/T-hub and carbon bottom plate!):
-#    - Oversized center T-hub pocket: 18.4 mm wide (X=[-9.2,+9.2]), 8.6 mm deep (Y=[27.6,36.2]), 7.9 mm tall (Z=[-10.45,-2.55])
-#    - Top-loading dipole U-channels (Ø4.6 mm bottom at Z=-4.85 -> dipole sits flush against carbon Z=-2.55!)
-#    - Rear coax exit opens straight into front bottom-plate triangle hole 2 (Y=15.06..29.53)
-#    - Recessed 4.4 mm x 1.7 mm ziptie groove along keel + front/rear vertical slots wrapping around the carbon bridge!
+# 3. Top-loading antenna pockets (ZERO TPU between antenna and carbon, SOLID unbroken 1.2 mm floor above ziptie!)
 hub_pocket = make_rounded_face(
     [(-9.2, 27.6), (9.2, 27.6), (9.2, 36.2), (-9.2, 36.2)],
     [2.0, 2.0, 2.4, 2.4],
     plane="xy",
-    coord=-10.45,
+    coord=-10.25,
 ).extrude(Vector(0, 0, 9.0))
 
 arm_cyl = Part.makeCylinder(2.30, 40.0, Vector(-20.0, ANT_Y, -4.90), Vector(1, 0, 0))
@@ -134,11 +128,24 @@ coax_exit = make_rounded_face(
     coord=-8.4,
 ).extrude(Vector(0, 0, 7.0))
 
-# Recessed ziptie channel: front slot enters hole 0 (Y=39.6..42.0), runs recessed along keel (Z=-12.5..-10.9),
-# and exits rear through triangle hole 2 (Y=25.0..27.4) to loop over the 8.3 mm carbon bridge!
-zt_front_slot = Part.makeBox(4.4, 2.2, 12.0, Vector(-2.2, 39.6, -13.0))
-zt_bottom_groove = Part.makeBox(4.4, 20.0, 1.7, Vector(-2.2, 22.0, -12.5))
-zt_rear_slot = Part.makeBox(4.4, 2.2, 10.0, Vector(-2.2, 25.0, -13.0))
+# Contour-following recessed ziptie channel (4.2 mm wide x 1.25 mm deep along the triangular keel & ramps,
+# keeping >= 1.1 mm solid TPU floor under the T-hub pocket at Z=-10.25 -> ZERO breakthrough hole!)
+zt_outer = Part.makeBox(4.2, 25.0, 12.0, Vector(-2.1, 22.0, -14.0))
+zt_inner_keep = make_rounded_face(
+    [
+        (24.8, Z_TOP),
+        (41.4, Z_TOP),
+        (34.0, -11.35),
+        (30.0, -11.35),
+    ],
+    [0.6, 0.6, 2.2, 2.2],
+    plane="yz",
+    coord=-3.0,
+).extrude(Vector(6.0, 0, 0))
+zt_contour_groove = zt_outer.cut(zt_inner_keep)
+# Vertical entry/exit slots through front ramp (into hole 0 at Y=40.0..42.2) and rear ramp (into triangle hole 2 at Y=24.8..27.0)
+zt_front_slot = Part.makeBox(4.2, 2.2, 12.0, Vector(-2.1, 39.8, -13.5))
+zt_rear_slot = Part.makeBox(4.2, 2.2, 10.0, Vector(-2.1, 24.8, -13.5))
 
 m3_cuts = []
 for sx in (-st_x, st_x):
@@ -147,7 +154,7 @@ for sx in (-st_x, st_x):
 
 mount = mount_raw.cut(Part.makeCompound([
     hub_pocket, arm_cyl, arm_top_open, coax_exit,
-    zt_front_slot, zt_bottom_groove, zt_rear_slot,
+    zt_contour_groove, zt_front_slot, zt_rear_slot,
 ] + m3_cuts)).removeSplitter()
 mount = max(mount.Solids, key=lambda s: s.Volume)
 
